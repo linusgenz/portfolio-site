@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>linus genz</title>
+    <link rel="icon" type="image/png" href="/favicon/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="/favicon/site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=0xProto:ital@0;1&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/devicon/2.16.0/devicon.min.css"/>
+    <style>
+        :root {
+            --bg:       #1e1e2e;
+            --bg2:      #252537;
+            --bg3:      #2c2c42;
+            --blue:     #6495ed;
+            --blue2:    #4275f5;
+            --text:     #cdd6f4;
+            --muted:    #8892b8;
+            --dim:      #555878;
+            --border:   rgba(100,149,237,0.14);
+            --card:     rgba(255,255,255,0.028);
+            --glow:     rgba(66,117,245,0.12);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: '0xProto', monospace;
+            font-size: 13px;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        #stars { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+        .star {
+            position:absolute; border-radius:50%; background:#fff;
+            animation: twinkle var(--d) ease-in-out infinite var(--delay);
+            opacity:0;
+        }
+        @keyframes twinkle {
+            0%,100% { opacity:0; }
+            50%      { opacity:var(--mo); }
+        }
+
+        .blob { position:fixed; border-radius:50%; filter:blur(90px); pointer-events:none; z-index:0; }
+        .blob-1 { width:520px;height:520px; background:radial-gradient(circle,rgba(66,117,245,.13) 0%,transparent 70%); top:-120px;left:-80px; }
+        .blob-2 { width:380px;height:380px; background:radial-gradient(circle,rgba(100,149,237,.09) 0%,transparent 70%); bottom:100px;right:-60px; }
+
+        body::before {
+            content:''; position:fixed; inset:0; pointer-events:none; z-index:1; opacity:.025;
+            background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        main { position:relative; z-index:2; max-width:780px; margin:0 auto; padding:0 24px 120px; }
+
+        @keyframes fadeUp  { to { opacity:1; transform:translateY(0); } }
+        @keyframes fadeIn  { to { opacity:1; } }
+        .anim { opacity:0; transform:translateY(18px); animation:fadeUp .65s ease forwards; }
+        .anim-fade { opacity:0; animation:fadeIn .5s ease forwards; }
+
+        /* ── HERO ── */
+        .hero { padding:80px 0 52px; display:flex; flex-direction:column; gap:28px; }
+
+        .hero-top {
+            display:flex; align-items:center; gap:26px;
+            animation:fadeUp .65s ease forwards .08s; opacity:0; transform:translateY(18px);
+        }
+
+        .avatar-wrap { position:relative; flex-shrink:0; }
+        .avatar-wrap::before {
+            content:''; position:absolute; inset:-3px; border-radius:50%;
+            background:linear-gradient(135deg,var(--blue2),var(--blue)); z-index:-1; opacity:.75;
+        }
+        .avatar-wrap::after {
+            content:''; position:absolute; inset:-10px; border-radius:50%;
+            background:radial-gradient(circle,rgba(66,117,245,.22) 0%,transparent 70%); z-index:-2;
+        }
+        .avatar { width:90px; height:90px; border-radius:50%; object-fit:cover; display:block; border:3px solid var(--bg); }
+
+        .hero-name-block { display:flex; flex-direction:column; gap:7px; }
+        .hero-name {
+            font-family:'Syne',sans-serif; font-size:clamp(2rem,5vw,2.9rem);
+            font-weight:700; color:#fff; letter-spacing:-.02em; line-height:1;
+        }
+        .hero-name span { color:var(--blue); }
+        .hero-tagline { font-size:.8rem; color:var(--muted); letter-spacing:.03em; }
+
+        .hero-meta {
+            animation:fadeUp .65s ease forwards .22s; opacity:0; transform:translateY(18px);
+        }
+        .status-line {
+            display:flex; align-items:center; gap:9px; font-size:.72rem; color:var(--muted); margin-bottom:14px;
+        }
+
+        .hero-bio { font-size:.82rem; line-height:1.8; color:var(--text); max-width:600px; }
+        .hero-bio .hi { color:var(--blue); }
+
+        .hero-links {
+            display:flex; gap:9px; flex-wrap:wrap;
+            animation:fadeUp .65s ease forwards .36s; opacity:0; transform:translateY(18px);
+        }
+        .chip {
+            display:inline-flex; align-items:center; gap:7px; padding:7px 15px;
+            border-radius:20px; border:1px solid var(--border); background:var(--card);
+            color:var(--muted); font-family:'0xProto',monospace; font-size:.7rem;
+            text-decoration:none; transition:all .2s ease; cursor:pointer;
+        }
+        .chip:hover { border-color:rgba(100,149,237,.38); color:var(--blue); background:rgba(100,149,237,.07); transform:translateY(-1px); }
+        .chip svg { width:12px; height:12px; }
+        .chip i  { font-size:13px; line-height:1; }
+
+        .div { display:flex; align-items:center; gap:11px; margin:50px 0 26px; }
+        .div-dot  { width:5px;height:5px;border-radius:50%;background:var(--blue2);opacity:.5;flex-shrink:0; }
+        .div-line { flex:1;height:1px;background:linear-gradient(to right,var(--border),transparent); }
+        .div-label{ font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);white-space:nowrap;font-weight:600; }
+
+        .project-card {
+            border:1px solid var(--border); border-radius:16px; background:var(--card);
+            padding:26px 26px 22px; position:relative; overflow:hidden;
+            transition:border-color .3s,transform .3s,box-shadow .3s;
+            text-decoration:none; color:inherit; display:block;
+        }
+        .project-card::before {
+            content:''; position:absolute; top:0;left:0;right:0;height:2px;
+            background:linear-gradient(to right,transparent,var(--blue2),var(--blue),transparent);
+            opacity:0; transition:opacity .3s;
+        }
+        .project-card:hover { border-color:rgba(100,149,237,.3); transform:translateY(-2px); box-shadow:0 14px 44px rgba(66,117,245,.1); }
+        .project-card:hover::before { opacity:1; }
+
+        .pc-header { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:10px; }
+        .pc-title-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+        .pc-name { font-family:'Syne',sans-serif; font-weight:600; font-size:1.2rem; color:#fff; letter-spacing:-.01em; }
+        .badge {
+            font-size:.6rem; padding:3px 8px; border-radius:9px; border:1px solid;
+            letter-spacing:.09em; text-transform:uppercase; font-weight:600;
+        }
+        .badge-feat { border-color:rgba(100,149,237,.4); color:var(--blue); background:rgba(100,149,237,.08); }
+        .badge-qt   { border-color:rgba(100,200,100,.3); color:#7dcf8a; background:rgba(100,200,100,.06); }
+        .badge-wip  { border-color:rgba(255,200,80,.3); color:#f9c74f; background:rgba(255,200,80,.06); }
+
+        .pc-arrow { color:var(--dim); transition:color .2s,transform .2s; flex-shrink:0; margin-top:4px; }
+        .project-card:hover .pc-arrow { color:var(--blue); transform:translate(2px,-2px); }
+
+        .pc-sub { font-size:.78rem; color:var(--muted); margin-bottom:12px; letter-spacing:.01em; }
+
+        .pc-desc { font-size:.78rem; line-height:1.75; color:var(--muted); margin-bottom:18px; }
+        .pc-desc strong { color:var(--text); font-weight:600; }
+        .pc-desc em { color:var(--dim); font-style:italic; }
+
+        .tag-row { display:flex; gap:6px; flex-wrap:wrap; }
+        .tag {
+            font-size:.65rem; padding:3px 9px; border-radius:7px;
+            background:rgba(66,117,245,.07); border:1px solid rgba(66,117,245,.16);
+            color:var(--blue); letter-spacing:.04em; font-weight:600;
+        }
+
+        .pc-meta {
+            margin-top:15px; padding-top:15px; border-top:1px solid var(--border);
+            display:flex; gap:20px; flex-wrap:wrap;
+        }
+        .meta-item { display:flex; align-items:center; gap:6px; font-size:.68rem; color:var(--dim); }
+        .meta-item svg { width:11px;height:11px; }
+
+        /* ── SKILLS ── */
+        .skills-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(185px,1fr)); gap:11px; }
+        .skill-card {
+            border:1px solid var(--border); border-radius:12px; background:var(--card);
+            padding:15px 17px; transition:border-color .2s,background .2s;
+        }
+        .skill-card:hover { border-color:rgba(100,149,237,.24); background:rgba(100,149,237,.04); }
+        .skill-cat { font-size:.58rem; text-transform:uppercase; letter-spacing:.13em; color:var(--dim); margin-bottom:10px; font-weight:600; }
+        .skill-pills { display:flex; flex-wrap:wrap; gap:6px; }
+        .skill-pill {
+            display:inline-flex; align-items:center; gap:5px;
+            font-size:.67rem; padding:4px 9px; border-radius:7px;
+            background:rgba(100,149,237,.06); color:var(--muted);
+            border:1px solid rgba(100,149,237,.1); transition:color .15s,border-color .15s;
+        }
+        .skill-pill:hover { color:var(--blue); border-color:rgba(100,149,237,.3); }
+        .skill-pill i { font-size:13px; line-height:1; }
+
+        .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:11px; }
+        @media(max-width:560px){ .about-grid{ grid-template-columns:1fr; } }
+
+        .about-card {
+            border:1px solid var(--border); border-radius:12px; background:var(--card);
+            padding:18px 20px; transition:border-color .2s,transform .2s;
+        }
+        .about-card:hover { border-color:rgba(100,149,237,.24); transform:translateY(-1px); }
+        .about-icon { font-size:1.5rem; margin-bottom:9px; display:block; }
+        .about-title { font-family:'Syne',sans-serif; font-size:.85rem; color:#fff; font-weight:600; margin-bottom:5px; }
+        .about-body  { font-size:.74rem; line-height:1.7; color:var(--muted); }
+        .about-body .hi { color:var(--blue); }
+
+        .contact-card {
+            border:1px solid var(--border); border-radius:16px; background:var(--card);
+            padding:32px; text-align:center; position:relative; overflow:hidden;
+        }
+        .contact-card::after {
+            content:''; position:absolute; bottom:-60px;left:50%;transform:translateX(-50%);
+            width:320px;height:130px;border-radius:50%;
+            background:radial-gradient(ellipse,rgba(66,117,245,.13) 0%,transparent 70%);
+            pointer-events:none;
+        }
+        .contact-pre { font-size:.72rem; color:var(--muted); margin-bottom:6px; letter-spacing:.04em; }
+        .contact-head { font-family:'Syne',sans-serif; font-size:1.3rem; font-weight:600; color:#fff; margin-bottom:6px; letter-spacing:-.01em; }
+        .contact-sub { font-size:.76rem; color:var(--dim); margin-bottom:22px; }
+        .mail-btn {
+            display:inline-flex; align-items:center; gap:8px; padding:11px 24px;
+            border-radius:24px; background:linear-gradient(135deg,rgba(66,117,245,.2),rgba(100,149,237,.14));
+            border:1px solid rgba(100,149,237,.3); color:var(--blue);
+            text-decoration:none; font-family:'0xProto',monospace; font-size:.75rem;
+            transition:all .25s ease; letter-spacing:.02em;
+        }
+        .mail-btn:hover { background:linear-gradient(135deg,rgba(66,117,245,.3),rgba(100,149,237,.22)); border-color:var(--blue); transform:translateY(-1px); box-shadow:0 8px 24px rgba(66,117,245,.2); }
+        .mail-btn svg { width:14px;height:14px; }
+
+        footer { position:relative;z-index:2;text-align:center;padding:0 24px 40px;font-size:.68rem;color:var(--dim); }
+
+        @media(max-width:520px){
+            .hero-top { flex-direction:column; align-items:flex-start; }
+            .skills-grid { grid-template-columns:1fr 1fr; }
+            .project-card { padding:18px 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="stars"></div>
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<main>
+
+    <section class="hero">
+        <div class="hero-top">
+            <div class="avatar-wrap">
+                <img class="avatar" src="lg.png" alt="linus"
+                     onerror="this.outerHTML='<div class=\'avatar\' style=\'background:#252537;display:flex;align-items:center;justify-content:center;font-size:2.5rem;\'>🦈</div>'"/>
+            </div>
+            <div class="hero-name-block">
+                <h1 class="hero-name">linus <span>genz</span></h1>
+                <p class="hero-tagline">// cs student · systems · Leipzig</p>
+            </div>
+        </div>
+
+        <div class="hero-meta">
+            <div class="status-line">
+                <span>🦈 cs &amp; digital media @ HS Anhalt · currently: writing my kernel &amp; capturing games</span>
+            </div>
+            <p class="hero-bio">
+                the kind of person who reads <span class="hi">interrupt handlers at 2am</span> — and genuinely enjoys it.<br/>
+                i build things: a full x86_64 hobby kernel, a game capture app with event integrations,
+                whatever lets me understand what's <em style="color:var(--muted)">really</em> happening underneath.
+                when i'm not in front of a compiler, you'll find me outside on my <span class="hi">bike</span>.
+            </p>
+        </div>
+
+        <div class="hero-links">
+            <a class="chip" href="https://github.com/linusgenz" target="_blank">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                github
+            </a>
+            <a class="chip" href="mailto:linuslinuxgenz@gmail.com">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                mail
+            </a>
+            <a class="chip" href="https://github.com/linusgenz/VesperaOS" target="_blank">
+                <i class="devicon-cplusplus-plain"></i>
+                VesperaOS
+            </a>
+            <a class="chip" href="https://github.com/linusgenz/Kaptik" target="_blank">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+                Kaptik
+            </a>
+        </div>
+    </section>
+
+    <div class="div anim-fade" style="animation-delay:.45s">
+        <span class="div-dot"></span><span class="div-line"></span>
+        <span class="div-label">projects</span>
+        <span class="div-line"></span><span class="div-dot"></span>
+    </div>
+
+    <a class="project-card anim" style="animation-delay:.5s;margin-bottom:11px;" href="https://github.com/linusgenz/VesperaOS" target="_blank">
+        <div class="pc-header">
+            <div>
+                <div class="pc-title-row">
+                    <span class="pc-name">VesperaOS</span>
+                    <span class="badge badge-feat">✦ featured</span>
+                </div>
+                <p class="pc-sub">freestanding x86_64 hobby kernel written in C++20</p>
+            </div>
+            <div class="pc-arrow">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </div>
+        </div>
+
+        <p class="pc-desc">
+            built entirely from scratch — <strong>no stdlib, no shortcuts</strong>. what started as curiosity became
+            a full kernel with a <strong>custom memory manager</strong>, <strong>VFS</strong>, <strong>AHCI / NVMe drivers</strong>,
+            an <strong>Intel blitter GPU driver</strong>, and a complete
+            <strong>syscall interface</strong>.<br/>
+            <em>just page tables, late nights, and a lot of QEMU restarts.</em>
+        </p>
+
+        <div class="tag-row" style="margin-bottom:14px;">
+            <span class="tag"><i class="devicon-cplusplus-plain" style="font-size:11px;"></i> C++20</span>
+            <span class="tag">x86_64</span>
+            <span class="tag">Limine</span>
+            <span class="tag">CMake</span>
+            <span class="tag">QEMU</span>
+            <span class="tag">AHCI</span>
+            <span class="tag">NVMe</span>
+            <span class="tag">xHCI</span>
+            <span class="tag">SMP</span>
+            <span class="tag">freestanding</span>
+        </div>
+
+        <div class="pc-meta">
+      <span class="meta-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        no stdlib · no shortcuts
+      </span>
+            <span class="meta-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        custom drivers &amp; VFS
+      </span>
+        </div>
+    </a>
+
+    <a class="project-card anim" style="animation-delay:.62s;" href="https://github.com/linusgenz/Kaptik" target="_blank">
+        <div class="pc-header">
+            <div>
+                <div class="pc-title-row">
+                    <span class="pc-name">Kaptik</span>
+                    <span class="badge badge-qt">Qt / QML</span>
+                    <span class="badge badge-wip">active</span>
+                </div>
+                <p class="pc-sub">intelligent game capture app for Windows</p>
+            </div>
+            <div class="pc-arrow">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </div>
+        </div>
+
+        <p class="pc-desc">
+            kaptik automatically <strong>detects games</strong>, records them, and enriches footage with
+            <strong>live game events</strong> — kills, deaths, assists — for <strong>Valorant</strong> and
+            <strong>League of Legends</strong>. the frontend is built in <strong>Qt 6 / QML</strong>,
+            the backend recorder in <strong>Rust</strong>, communicating over a <strong>named pipe IPC</strong>
+            with MessagePack serialization. includes an <strong>APM graph view</strong>, event markers on the
+            timeline, and HDR tonemapping support.<br/>
+            <em>runs natively without Overwolf or any embedded Chromium runtime.</em>
+        </p>
+
+        <div class="tag-row" style="margin-bottom:14px;">
+            <span class="tag"><i class="devicon-qt-original" style="font-size:11px;"></i> Qt 6</span>
+            <span class="tag">QML</span>
+            <span class="tag"><i class="devicon-rust-original" style="font-size:11px;"></i> Rust</span>
+            <span class="tag">Windows</span>
+            <span class="tag">msgpack</span>
+            <span class="tag">IPC</span>
+            <span class="tag">HDR</span>
+        </div>
+
+        <div class="pc-meta">
+      <span class="meta-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+        game capture + event tagging
+      </span>
+            <span class="meta-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        APM graph + timeline markers
+      </span>
+            <span class="meta-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        HDR tonemapping (ACES, Reinhard…)
+      </span>
+        </div>
+    </a>
+
+    <!-- SKILLS -->
+    <div class="div anim-fade" style="animation-delay:.7s">
+        <span class="div-dot"></span><span class="div-line"></span>
+        <span class="div-label">stack</span>
+        <span class="div-line"></span><span class="div-dot"></span>
+    </div>
+
+    <div class="skills-grid anim" style="animation-delay:.75s">
+        <div class="skill-card">
+            <div class="skill-cat">systems</div>
+            <div class="skill-pills">
+                <span class="skill-pill"><i class="devicon-cplusplus-plain colored"></i>C++20</span>
+                <span class="skill-pill"><i class="devicon-c-plain colored"></i>C</span>
+                <span class="skill-pill"><i class="devicon-rust-original" style="color:#e07b39"></i>Rust</span>
+                <span class="skill-pill">x86 asm</span>
+                <span class="skill-pill">QEMU</span>
+            </div>
+        </div>
+        <div class="skill-card">
+            <div class="skill-cat">tooling</div>
+            <div class="skill-pills">
+                <span class="skill-pill"><i class="devicon-cmake-plain colored"></i>CMake</span>
+                <span class="skill-pill"><i class="devicon-clion-plain colored"></i>CLion</span>
+                <span class="skill-pill"><i class="devicon-git-plain colored"></i>Git</span>
+                <span class="skill-pill"><i class="devicon-gcc-plain"></i>GCC</span>
+                <span class="skill-pill">Clang</span>
+            </div>
+        </div>
+        <div class="skill-card">
+            <div class="skill-cat">gui / frontend</div>
+            <div class="skill-pills">
+                <span class="skill-pill"><i class="devicon-qt-original colored"></i>Qt 6</span>
+                <span class="skill-pill">QML</span>
+                <span class="skill-pill"><i class="devicon-html5-plain colored"></i>HTML</span>
+                <span class="skill-pill"><i class="devicon-javascript-plain colored"></i>JS</span>
+                <span class="skill-pill"><i class="devicon-css3-plain colored"></i>CSS</span>
+            </div>
+        </div>
+        <div class="skill-card">
+            <div class="skill-cat">platforms</div>
+            <div class="skill-pills">
+                <span class="skill-pill"><i class="devicon-linux-plain"></i>Linux</span>
+                <span class="skill-pill"><i class="devicon-windows8-original colored"></i>Windows</span>
+                <span class="skill-pill">bare-metal</span>
+                <span class="skill-pill">PCIe</span>
+                <span class="skill-pill">UEFI</span>
+            </div>
+        </div>
+        <div class="skill-card">
+            <div class="skill-cat">scripting</div>
+            <div class="skill-pills">
+                <span class="skill-pill"><i class="devicon-python-plain colored"></i>Python</span>
+                <span class="skill-pill"><i class="devicon-bash-plain"></i>Bash</span>
+            </div>
+        </div>
+        <div class="skill-card">
+            <div class="skill-cat">currently learning</div>
+            <div class="skill-pills">
+                <span class="skill-pill">operating systems</span>
+                <span class="skill-pill">distributed systems</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="div anim-fade" style="animation-delay:.88s">
+        <span class="div-dot"></span><span class="div-line"></span>
+        <span class="div-label">about</span>
+        <span class="div-line"></span><span class="div-dot"></span>
+    </div>
+
+    <div class="about-grid anim" style="animation-delay:.92s">
+        <div class="about-card">
+            <span class="about-icon">🎓</span>
+            <div class="about-title">studying @ HS Anhalt</div>
+            <div class="about-body">
+                computer science &amp; digital media, with a focus on
+                <span class="hi">game development</span>
+                somewhere between "why does my charcter not move" and "what even is a shader" at any given moment.
+            </div>
+        </div>
+        <div class="about-card">
+            <span class="about-icon">📍</span>
+            <div class="about-title">Leipzig, Germany</div>
+            <div class="about-body">
+                based in Leipzig, a city in East Germany, with
+                nice roads to <span class="hi">ride a bike</span> on when the compiler finally succeeds.
+            </div>
+        </div>
+        <div class="about-card">
+            <span class="about-icon">🖥️</span>
+            <div class="about-title">systems &amp; low-level</div>
+            <div class="about-body">
+                i like knowing what the machine is <em>actually</em> doing. that's why i started building my kernel, write drivers,
+                and find joy in things like <span class="hi">custom memory allocators</span> and driver design.
+            </div>
+        </div>
+        <div class="about-card">
+            <span class="about-icon">🎮</span>
+            <div class="about-title">game dev passion</div>
+            <div class="about-body">
+                game development is the other side of the coin — everything from engines
+                to <span class="hi">Windows Graphics API</span>. Kaptik started from wanting a better recording tool for my own games.
+            </div>
+        </div>
+    </div>
+
+    <div class="div anim-fade" style="animation-delay:1.05s">
+        <span class="div-dot"></span><span class="div-line"></span>
+        <span class="div-label">contact</span>
+        <span class="div-line"></span><span class="div-dot"></span>
+    </div>
+
+    <div class="contact-card anim" style="animation-delay:1.08s">
+        <p class="contact-head">drop me a message 🧃</p>
+        <p class="contact-sub"></p>
+        <a class="mail-btn" href="mailto:linuslinuxgenz@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            linuslinuxgenz@gmail.com
+        </a>
+    </div>
+
+</main>
+
+<footer class="anim-fade" style="animation-delay:1.2s">
+    made with 🧃 + compiler errors + a bit of chaos
+</footer>
+
+<script>
+    // starfield
+    const c = document.getElementById('stars');
+    for (let i = 0; i < 100; i++) {
+        const s = document.createElement('div');
+        s.className = 'star';
+        const sz = Math.random() * 1.8 + 0.3;
+        s.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${3+Math.random()*7}s;--delay:-${Math.random()*9}s;--mo:${.15+Math.random()*.5};`;
+        c.appendChild(s);
+    }
+</script>
+</body>
+</html>
